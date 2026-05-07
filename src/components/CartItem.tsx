@@ -1,28 +1,46 @@
 import React from 'react';
 import { CartItem as CartItemType } from '../types/types';
+import { useCart } from '../context/CartContext';
 
 interface CartItemProps {
   item: CartItemType;
-  // Add handlers for quantity change and remove here
 }
 
 const CartItem: React.FC<CartItemProps> = ({ item }) => {
+  const { updateQuantity, removeFromCart } = useCart();
+
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #eee', padding: '6px 0' }}>
-      <div>
-        <strong>{item.product.name}</strong>
-        <div style={{ fontSize: 12, color: '#999' }}>
-          ${item.product.price.toFixed(2)} × {item.quantity}
+    <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #eee', padding: '12px 0' }}>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontWeight: 'bold' }}>{item.product.name}</div>
+        <div style={{ fontSize: 13, color: '#666' }}>
+          ${item.product.price.toFixed(2)}
         </div>
       </div>
-      <div>
-        <button>−</button>
-        <span style={{ margin: '0 6px' }}>{item.quantity}</span>
-        <button>+</button>
-        <button style={{ marginLeft: 12, color: 'crimson' }}>Remove</button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <button 
+          onClick={() => updateQuantity(item.product.id, -1)}
+          style={{ padding: '2px 8px', cursor: 'pointer' }}
+        >
+          −
+        </button>
+        <span style={{ minWidth: 20, textAlign: 'center' }}>{item.quantity}</span>
+        <button 
+          onClick={() => updateQuantity(item.product.id, 1)}
+          style={{ padding: '2px 8px', cursor: 'pointer' }}
+        >
+          +
+        </button>
+        <button 
+          onClick={() => removeFromCart(item.product.id)}
+          style={{ marginLeft: 8, color: 'crimson', border: 'none', background: 'none', cursor: 'pointer', fontSize: 13 }}
+        >
+          Remove
+        </button>
       </div>
     </div>
   );
 };
 
 export default CartItem;
+

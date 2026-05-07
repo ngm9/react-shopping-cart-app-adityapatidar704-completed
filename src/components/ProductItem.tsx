@@ -1,12 +1,14 @@
 import React from 'react';
 import { Product } from '../types/types';
+import { useCart } from '../context/CartContext';
 
 interface ProductItemProps {
   product: Product;
 }
 
 const ProductItem: React.FC<ProductItemProps> = ({ product }) => {
-  // Add handler here to add to cart
+  const { addToCart } = useCart();
+
   return (
     <div style={{
       border: '1px solid #d3d3d3',
@@ -25,7 +27,10 @@ const ProductItem: React.FC<ProductItemProps> = ({ product }) => {
         <div style={{ color: '#888', margin: '4px 0 8px 0' }}>{product.description}</div>
         <div style={{ fontWeight: 'bold', marginBottom: 8 }}>${product.price.toFixed(2)}</div>
       </div>
-      <button style={{ marginTop: 10 }}>
+      <button 
+        style={{ marginTop: 10, cursor: 'pointer' }}
+        onClick={() => addToCart(product)}
+      >
         + Add to Cart
       </button>
     </div>
@@ -33,3 +38,4 @@ const ProductItem: React.FC<ProductItemProps> = ({ product }) => {
 };
 
 export default ProductItem;
+
